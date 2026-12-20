@@ -22,7 +22,7 @@ A header-only C++20 slab allocator backed by `mmap`. Designed for low, bounded l
 
 Instead of relying on `malloc` or `new` (which can stall on lock contention or heap coalescing), this allocator maps fixed memory pools directly with `mmap()`.
 
-* **Allocation & Free ($O(1)$):** Free blocks are tracked using an intrusive singly-linked list (pointers stored inside unallocated blocks) alongside a bitset for instant double-free and state checks.
+* **Allocation & Free (O(1)):** Free blocks are tracked using an intrusive singly-linked list (pointers stored inside unallocated blocks) alongside a bitset for instant double-free and state checks.
 * **Alignment:** Blocks are strictly aligned to `sizeof(void*)` during pool setup to avoid unaligned pointer dereferencing on the freelist.
 * **ASan Support:** Integrates with `sanitizer/asan_interface.h` to poison freed blocks and unpoison active blocks when compiled with `-fsanitize=address`.
 * **Threading:** Pools are lock-free and single-threaded. If multiple threads allocate from the same pool, synchronization must be handled externally. In debug builds, thread ID assertions catch cross-thread access.
